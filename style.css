@@ -1,0 +1,244 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Kalam:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --paper: #fffaf0;
+    --ink: #51463e;
+    --muted: #958477;
+    --pink: #dba9a1;
+    --tape: #e9d5b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #d9d0c3;
+    background-image:
+        radial-gradient(#b9aa98 0.7px, transparent 0.7px);
+    background-size: 13px 13px;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px 45px;
+}
+
+.top-detail {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px 15px;
+    color: #77695e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.top-detail span:last-child {
+    font-size: 23px;
+    color: #b77f79;
+}
+
+.letter {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    padding: 65px 75px;
+    background:
+        linear-gradient(rgba(255,255,255,.25), rgba(255,255,255,.25)),
+        var(--paper);
+    box-shadow:
+        2px 4px 0 rgba(95,75,55,.08),
+        0 15px 45px rgba(65,49,36,.14);
+    transform: rotate(-0.4deg);
+    animation: appear 1s ease both;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 115px;
+    height: 29px;
+    background: var(--tape);
+    opacity: .85;
+}
+
+.letter::after {
+    content: "♡";
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    font-family: 'Kalam', cursive;
+    font-size: 25px;
+    color: #c58f89;
+    transform: rotate(12deg);
+}
+
+.flower {
+    text-align: center;
+    color: #c58f89;
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: center;
+    color: #785b50;
+    margin-bottom: 38px;
+}
+
+.message {
+    max-width: 490px;
+    margin: auto;
+}
+
+.message p {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 22px;
+    color: var(--ink);
+}
+
+.signature {
+    margin-top: 45px;
+    text-align: right;
+    color: #806b5d;
+}
+
+.signature span {
+    font-size: 14px;
+}
+
+.signature p {
+    font-family: 'Kalam', cursive;
+    font-size: 21px;
+    color: #b77f79;
+    margin-top: 8px;
+}
+
+.bottom-detail {
+    margin-top: 48px;
+    padding-top: 17px;
+    border-top: 1px dashed #d7c5b1;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a38e7a;
+}
+
+#surpriseButton {
+    display: block;
+    margin: 32px auto 0;
+    padding: 12px 22px;
+    border: 1px solid #c9a69b;
+    background: #f8eee5;
+    color: #88645b;
+    font-family: 'Kalam', cursive;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .25s ease;
+    transform: rotate(-1deg);
+    position: relative;
+    z-index: 1;
+}
+
+#surpriseButton:hover {
+    background: #f0ded6;
+    transform: rotate(1deg) translateY(-2px);
+}
+
+.surprise {
+    margin-top: 30px;
+    padding: 25px 15px 10px;
+    border-top: 1px dashed #d7c5b1;
+    text-align: center;
+    animation: appear .7s ease both;
+}
+
+.surprise span {
+    display: block;
+    color: #c58f89;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.surprise p {
+    font-family: 'Kalam', cursive;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #805d50;
+}
+
+.surprise small {
+    display: block;
+    margin-top: 17px;
+    color: #a38e7a;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    margin-top: 25px;
+    font-family: 'Kalam', cursive;
+    font-size: 14px;
+    color: #75675c;
+    transform: rotate(-2deg);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) rotate(-0.4deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-0.4deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 45px 15px;
+    }
+
+    .letter {
+        padding: 55px 28px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .message p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .top-detail {
+        font-size: 8px;
+    }
+}
